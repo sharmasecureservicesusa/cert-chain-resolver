@@ -19,7 +19,7 @@ USAGE:
    cert-chain-resolver [global options] [INPUT_FILE]
 
 VERSION:
-   1.0.1
+   1.0.4
 
 GLOBAL OPTIONS:
    --output OUTPUT_FILE, -o OUTPUT_FILE  output to OUTPUT_FILE (default: stdout)
@@ -44,19 +44,17 @@ Total 3 certificate(s) found.
 
 Dependencies:
 
-* Go 1.6
-* project cloned in `$GOPATH` (otherwise vendoring doesn't work, see https://github.com/golang/go/issues/12511)
+* Go >= 1.12
 
 ```
-go get github.com/Masterminds/glide
-glide install
+go mod download
 go build
 ```
 
 ## Tests
 
 ```
-go test $(glide novendor)
+go test ./...
 tests/run.sh
 ```
 
@@ -75,7 +73,6 @@ You should be able to fetch intermediate certificates from the issuer and concat
 ### Other implementations
 
 * [deprecated shell script](https://github.com/zakjan/cert-chain-resolver/tree/shell) (shell)
-* [https://certificatechain.io/](https://certificatechain.io/) (webservice)
 * [freekmurze/ssl-certificate-chain-resolver](https://github.com/freekmurze/ssl-certificate-chain-resolver) (PHP)
 
 ### Licence
